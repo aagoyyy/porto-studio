@@ -1,0 +1,107 @@
+@import "./reset.css";
+@import "./layout.css";
+@import "./hero.css";
+@import "./home.css";
+@import "./category.css";
+
+:root {
+  --bg: #111214;
+  --panel: #1c1e21;
+  --line: #34373c;
+  --text: #f3f3ef;
+  --soft: #a9adb3;
+
+  --coral: #ff6f52;
+  --violet: #9c8bff;
+  --green: #54d192;
+  --amber: #ffbb45;
+
+  --gutter: clamp(18px, 3vw, 48px);
+  --nav: 64px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-coral {
+  --track: var(--coral);
+}
+
+.is-violet {
+  --track: var(--violet);
+}
+
+.is-green {
+  --track: var(--green);
+}
+
+.is-amber {
+  --track: var(--amber);
+}
+
+html {
+  scroll-padding-top: var(--nav);
+  background: var(--bg);
+}
+
+body {
+  overflow-x: hidden;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(38px, 5.4vw, 88px);
+}
+
+button {
+  color: inherit;
+  background: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+section:focus {
+  outline: none;
+}
+
+/* Moving between pages: the clip you press grows into the next page */
+::view-transition-group(stage) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(stage),
+::view-transition-new(stage) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

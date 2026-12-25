@@ -1,0 +1,81 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 36px);
+  height: var(--nav);
+  padding: 0 var(--gutter);
+  background: var(--bg);
+}
+
+.navbar-logo {
+  margin-right: auto;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.navbar nav {
+  display: flex;
+  gap: clamp(2px, 1.4vw, 20px);
+}
+
+.navbar nav a {
+  padding: 8px;
+  color: var(--soft);
+  transition: color 0.2s ease;
+}
+
+.navbar nav a:hover {
+  color: var(--text);
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 24px;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 8px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    transform 0.3s var(--ease);
+}
+
+.button:hover {
+  background: var(--amber);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.navbar .button {
+  padding: 9px 16px;
+}
+
+.not-found {
+  padding: 16vh var(--gutter);
+}
+
+.not-found h1 {
+  font-size: clamp(64px, 13vw, 210px);
+}
+
+.not-found p {
+  margin: 18px 0 30px;
+  color: var(--soft);
+  font-size: 21px;
+}
+
+@media (max-width: 700px) {
+  .navbar .button {
+    display: none;
+  }
+
+  .navbar nav {
+    margin-right: -8px;
+  }
+}
